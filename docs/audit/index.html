@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Concept site audit and rebuild plan</title>
+<meta name="claude:search" content="An audit of a scroll-driven music streaming concept website, with screenshots of what breaks today, a new narrative for the rebuild, mockups of six key scenes, a detail-by-detail pass of the flow, a twelve-week timeline and a budget split. It reads like a studio's creative review and proposal document, with dark screen mockups on a white page.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800;900&family=Instrument+Serif&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a studio's creative review, frank and specific, decision first
+   IDEA liner notes for a record: the rebuild is told as sides of an album, the evidence as numbered findings
+   PICTURE a true-scale scroll map of the site today against the rebuild, then six dark screen mockups of the new scenes
+   COLOUR white paper, black ink, the brand's green for what works, a hot red-orange for what breaks; screens are near-black
+   TYPE Figtree 800 for headings and Figtree for text, Instrument Serif only inside the mockups where the site already uses it
+   LAYOUT title and verdict across the top, the scroll map full width beneath; on a phone the map turns into stacked bars */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e0f0e);--ink:light-dark(#121212,#ecece8);--mute:light-dark(#5d5f5b,#a3a59f);--line:light-dark(#e3e3de,#2a2c29);--panel:light-dark(#f4f4f1,#171917);--green:#1ed760;--gtext:light-dark(#0b7a38,#3ee07a);--red:light-dark(#d8401f,#ff6a45);--amber:light-dark(#a86b00,#ffc24d);--screen:#070707}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Figtree,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(5vw,16px)}
+.band{padding-block:clamp(32px,5vw,72px);border-top:1px solid var(--line)}
+h1,h2,h3{font-weight:800;letter-spacing:-.02em;line-height:1.05;text-wrap:balance;margin:0}
+h1{font-size:clamp(34px,5vw,56px);max-width:17ch}
+h2{font-size:clamp(28px,3.4vw,42px);max-width:22ch;margin-bottom:18px}
+h3{font-size:20px;letter-spacing:-.01em;margin-bottom:6px}
+p{margin:0 0 14px;max-width:68ch}
+.lede{font-size:clamp(18px,1.6vw,21px);line-height:1.5;max-width:60ch}
+.mute{color:var(--mute)}
+.small{font-size:14px}
+a{color:inherit}
+.scroll{display:flex;gap:6px;overflow-x:auto;padding:12px 0;scrollbar-width:none}
+.scroll a{flex:none;text-decoration:none;font-size:14px;font-weight:600;padding:8px 14px;border:1px solid var(--line);border-radius:99px}
+.scroll a:hover,.scroll a:focus-visible{border-color:var(--ink);outline:none}
+@media(min-width:900px){nav.bar{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}}
+header.top{padding-block:clamp(32px,5vw,64px) 28px;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:end}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(8.5em,1fr));gap:18px 24px}
+.fig1 b{display:block;font-size:clamp(30px,3.2vw,40px);font-weight:800;letter-spacing:-.02em;line-height:1;white-space:nowrap}
+.fig1 span{display:block;font-size:14px;color:var(--mute);margin-top:6px;line-height:1.35}
+/* scroll map */
+.map{margin-top:28px}
+.maprow{display:grid;grid-template-columns:150px minmax(0,1fr) 70px;gap:14px;align-items:center;margin-bottom:12px}
+.maprow>b{font-size:15px;line-height:1.25}
+.maprow>.n{text-align:right;font-weight:800;font-size:20px;white-space:nowrap}
+.strip{display:flex;height:64px;gap:2px}
+.seg{position:relative;border-radius:4px;overflow:hidden;display:flex;align-items:flex-end;padding:6px 7px;font-size:12.5px;font-weight:600;line-height:1.15;color:#000}
+.seg.moment{background:var(--green)}
+.seg.feature{background:light-dark(#d9d9d3,#3a3c38);color:var(--ink)}
+.seg.plans{background:light-dark(#b9b9b1,#5a5c56);color:var(--ink)}
+.seg.new{background:#121212;color:#fff;border:1px solid var(--green)}
+:root[data-theme=dark] .seg.new{background:#000}
+.seg span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.scale{display:grid;grid-template-columns:150px minmax(0,1fr) 70px;gap:14px;font-size:13px;color:var(--mute)}
+.ticks{position:relative;height:1.4em}.ticks span{position:absolute;transform:translateX(-50%);white-space:nowrap}.ticks span:last-child{transform:translateX(-100%)}
+.key{display:flex;flex-wrap:wrap;gap:8px 20px;font-size:14px;margin-top:14px;color:var(--mute)}
+.key i{display:inline-block;width:14px;height:14px;border-radius:3px;vertical-align:-2px;margin-right:6px}
+/* verdict */
+.cols2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px)}
+.keep{list-style:none;padding:0;margin:0;display:grid;gap:12px}
+.keep li{padding:14px 16px;background:var(--panel);border-radius:10px}
+.keep b{display:block}
+/* findings */
+.tbl{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{text-align:left;font-size:13px;color:var(--mute);font-weight:600;padding:8px 10px;border-bottom:1.5px solid var(--ink)}
+td{padding:12px 10px;border-bottom:1px solid var(--line);vertical-align:top;line-height:1.45}
+td:first-child{font-weight:700;white-space:nowrap}
+.sev{display:inline-block;font-size:12.5px;font-weight:700;padding:2px 9px;border-radius:99px;white-space:nowrap}
+.sev.h{background:var(--red);color:#fff}
+.sev.m{background:var(--amber);color:#000}
+.sev.l{background:var(--panel);color:var(--ink);border:1px solid var(--line)}
+.grp td{padding-top:26px;font-size:17px;font-weight:800;border-bottom:none}
+/* evidence */
+.shots{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:22px}
+.shot{margin:0}
+.shot img{width:100%;display:block;border-radius:8px;border:1px solid var(--line);background:#000}
+.shot figcaption{font-size:14.5px;margin-top:8px;line-height:1.45}
+.shot figcaption b{color:var(--red)}
+.phones{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+/* arc */
+.arc{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:2px;margin:22px 0 10px}
+.arc div{background:var(--panel);padding:14px 12px 16px;border-top:4px solid var(--c,#999);min-height:100%}
+.arc b{display:block;font-size:15px}
+.arc span{display:block;font-size:13.5px;color:var(--mute);line-height:1.4;margin-top:4px}
+.arc em{display:block;font-style:normal;font-size:13px;font-weight:700;margin-top:10px}
+.stems{display:grid;grid-template-columns:9.5em repeat(6,minmax(0,1fr));gap:2px;font-size:13px;margin-top:2px}
+.stems>span{padding:5px 0;color:var(--mute)}
+.stems>i{height:12px;margin-top:6px;border-radius:2px;background:var(--line)}
+.stems>i.on{background:var(--green)}
+/* mockups */
+.mock{position:relative;container-type:inline-size;aspect-ratio:16/10;background:var(--screen);border-radius:12px;overflow:hidden;color:#f2f2ee;font-family:Figtree,sans-serif;box-shadow:0 0 0 1px #000}
+.mock svg.full{position:absolute;inset:0;width:100%;height:100%}
+.mrow{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:start;margin-bottom:clamp(36px,5vw,64px)}
+.mrow h3{font-size:22px}
+.mrow ul{padding-left:18px;margin:8px 0 0}
+.mrow li{margin-bottom:6px}
+.serif{font-family:"Instrument Serif",Georgia,serif;font-weight:400;font-style:italic}
+.mt{position:absolute;font-weight:800;letter-spacing:-.03em;line-height:.98}
+.mk{position:absolute;font-size:clamp(8px,1vw,12px);opacity:.62}
+.cv{position:absolute;border-radius:3px;box-shadow:0 6px 18px rgba(0,0,0,.55)}
+.chip{position:absolute;font-size:clamp(7px,.9vw,11px);padding:.5em 1em;border-radius:99px;background:var(--green);color:#000;font-weight:700;white-space:nowrap}
+.chip.line{background:transparent;color:#fff;border:1px solid #fff5}
+.mock .mk{font-size:max(7px,1.65cqw)}.mock .chip{font-size:max(7px,1.55cqw)}
+.phone{position:relative;aspect-ratio:9/19;background:var(--screen);border-radius:26px;border:6px solid #222;overflow:hidden;color:#f2f2ee}
+.phones3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(10px,2vw,24px);max-width:640px}
+/* plan */
+.gantt{margin-top:18px}
+.grow{display:grid;grid-template-columns:14em minmax(0,1fr);gap:14px;align-items:center;padding:7px 0;border-bottom:1px solid var(--line);font-size:15px}
+.gtrack{position:relative;height:22px}
+.gtrack i{position:absolute;top:0;bottom:0;border-radius:4px;background:var(--ink)}
+.gtrack i.g{background:var(--green)}
+.ghead{display:grid;grid-template-columns:14em minmax(0,1fr);gap:14px;font-size:13px;color:var(--mute)}
+.gweeks{display:grid;grid-template-columns:repeat(12,minmax(0,1fr))}
+.budget{display:grid;gap:10px;margin-top:16px}
+.brow{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr) 4.5em;gap:14px;align-items:center;font-size:15px}
+.bbar{height:26px;background:var(--panel);border-radius:4px;overflow:hidden}
+.bbar i{display:block;height:100%;background:var(--ink)}
+.brow .v{text-align:right;font-weight:800;white-space:nowrap}
+.ask{background:var(--panel);border-radius:12px;padding:clamp(18px,3vw,32px)}
+.ask ol{margin:0;padding-left:20px}
+.ask li{margin-bottom:10px}
+footer{padding:28px 0 48px;color:var(--mute);font-size:14px}
+@media(max-width:900px){header.top,.cols2,.mrow{grid-template-columns:minmax(0,1fr)}.arc{grid-template-columns:repeat(3,minmax(0,1fr))}.stems{display:none}}
+@media(max-width:600px){.maprow,.scale{grid-template-columns:minmax(0,1fr) 3.5em}.maprow>b{grid-column:1/-1}.scale>span:first-child{display:none}.strip{height:44px}.seg{font-size:0;padding:0}.arc{grid-template-columns:repeat(2,minmax(0,1fr))}.grow,.ghead{grid-template-columns:8.5em minmax(0,1fr);font-size:13.5px}.brow{grid-template-columns:minmax(0,1fr) 4em}.brow .bbar{grid-column:1/-1;grid-row:2}table{font-size:14px}.phones3{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.phone{border-width:4px;border-radius:16px}}
+@media(prefers-reduced-motion:no-preference){.spin{animation:spin 12s linear infinite;transform-box:fill-box;transform-origin:center}@keyframes spin{to{transform:rotate(360deg)}}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <div>
+    <h1>The engine is award-level. The story isn't there yet.</h1>
+    <p class="lede" style="margin-top:18px">The covers, the generated music and the scratchable record are already better than most Awwwards winners. What's missing is a point. Today the home page is a 36-screen tour of features in an album costume. The plan is to keep the engine, cut the length by 40%, and rebuild the story around one idea: <b>no two people hear the same music</b>. The site proves it by pressing a record from the way each visitor listens.</p>
+  </div>
+  <div class="figs">
+    <div class="fig1"><b>36 → 21</b><span>screens of scroll on the home page, today vs. the rebuild</span></div>
+    <div class="fig1"><b>9 of 15</b><span>home sections explain a feature rather than carry the story</span></div>
+    <div class="fig1"><b>22 s</b><span>until the sound gate appears in a software-rendered browser (7.5 s at phone size)</span></div>
+    <div class="fig1"><b>12 weeks</b><span>to launch, for $200k, in five workstreams</span></div>
+  </div>
+</header>
+
+<section class="map" aria-label="Scroll map">
+  <div class="maprow"><b>Home today</b><div class="strip" id="now"></div><span class="n">36.0</span></div>
+  <div class="maprow"><b>Home rebuilt</b><div class="strip" id="next"></div><span class="n">21</span></div>
+  <div class="scale"><span></span><div class="ticks"><span style="left:0;transform:none">0</span><span style="left:25%">9</span><span style="left:50%">18</span><span style="left:75%">27</span><span style="left:100%">36 screens</span></div><span></span></div>
+  <div class="key"><span><i style="background:var(--green)"></i>A moment that carries the story</span><span><i style="background:light-dark(#d9d9d3,#3a3c38)"></i>A feature explained</span><span><i style="background:light-dark(#b9b9b1,#5a5c56)"></i>Plans and footer</span><span><i style="background:#121212;border:1px solid var(--green)"></i>Rebuilt side (every one carries the story)</span></div>
+  <p class="small mute" style="margin-top:10px">Each block is drawn at its real scroll length, measured at 1440 × 900 on 10 December 2026. Premium is 12.8 screens and For Artists 15.8.</p>
+</section>
+</div>
+
+<nav class="bar"><div class="wrap scroll"><a href="#verdict">Keep and change</a><a href="#findings">Findings</a><a href="#evidence">Screenshots</a><a href="#idea">The new story</a><a href="#mockups">Mockups</a><a href="#details">Detail pass</a><a href="#plan">Plan and budget</a><a href="#decide">Decisions</a></div></nav>
+
+<div class="wrap">
+<section class="band" id="verdict">
+  <h2>Keep the machine, replace the script</h2>
+  <div class="cols2">
+    <div>
+      <p>None of the problems below come from the engine. The WebGL covers move like one object, the music is made live in the browser, and the page change is a real morph. Rebuilding that from scratch would spend most of the budget just to get back to where the project already is.</p>
+      <p>What a jury and a visitor feel is different. Every section uses the same template: a small label, a big headline with one word in brackets, two lines of copy, and covers flying into a new shape. After the fourth repetition the pattern shows. Nothing that happens in Track 03 changes Track 09, and the page ends by repeating its opening line.</p>
+      <p>So the rebuild is a rewrite of the story, the pacing and the footage, plus a performance and polish pass, all running on the same engine.</p>
+    </div>
+    <ul class="keep">
+      <li><b>Keep: the cover engine</b>Rigid shapes, ordered streaming, curved flights, paper bend. It's the signature. Add a rule that covers never cross text.</li>
+      <li><b>Keep: live generative music</b>It's the one thing no other music site does. Rework it so the music builds up across the page.</li>
+      <li><b>Keep: the scratchable record</b>The best interaction on the site. It becomes the main object of the new story.</li>
+      <li><b>Keep: A day in sound</b>The strongest section. It already makes you feel time passing. It becomes Side B.</li>
+      <li><b>Keep: the audible quality perk and the release-day drop</b>Both let you hear a claim instead of reading it. Give Premium and For Artists more moments like these.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="band" id="findings">
+  <h2>24 findings, 9 of them serious</h2>
+  <p class="mute">Taken from the code and from 67 screenshots of all three pages at 1440 × 900 and 390 × 844. "Serious" means a jury or a first-time visitor would notice it.</p>
+  <div class="tbl"><table>
+    <thead><tr><th>Ref</th><th>Finding</th><th>Evidence</th><th>Fix</th><th>Weight</th></tr></thead>
+    <tbody id="ftable"></tbody>
+  </table></div>
+</section>
+
+<section class="band" id="evidence">
+  <h2>What it looks like today</h2>
+  <p class="mute">These are frames from a scripted scroll in a headless browser without a GPU, so the motion is less smooth than on a real machine. The overlaps and the layout are the same.</p>
+  <div class="shots">
+    <figure class="shot"><img src="img/home-02.jpg" alt="Home hero: headline Press play on everything with covers floating around it" loading="lazy"><figcaption><b>Track 01.</b> The hero is strong. The bracketed italic word starts here and repeats in 20 headlines across the three pages (S2).</figcaption></figure>
+    <figure class="shot"><img src="img/home-14.jpg" alt="Covers flying across the headline Make every playlist yours, which is cut off" loading="lazy"><figcaption><b>Track 06 entrance.</b> Covers fly over the headline and step list. The first word reads "ake" (C1).</figcaption></figure>
+    <figure class="shot"><img src="img/home-08.jpg" alt="Mood list partly under the bottom track display" loading="lazy"><figcaption><b>Track 03 → 04.</b> The previous headline is still on screen and the mood list slides under the bottom track display (C2).</figcaption></figure>
+    <figure class="shot"><img src="img/home-13.jpg" alt="Green section with a fan of covers on top of the headline" loading="lazy"><figcaption><b>Track 05.</b> The fan of covers sits on top of the only sentence in the section, so you can't read it until the end (C4).</figcaption></figure>
+    <figure class="shot"><img src="img/home-23.jpg" alt="Pricing headline and copy overlapped by the player bar and ticker" loading="lazy"><figcaption><b>Track 11.</b> The plans headline arrives under the player bar, and the lead copy runs behind it on the right (C2).</figcaption></figure>
+    <figure class="shot"><img src="img/premium-02.jpg" alt="Premium hero over stock footage of a woman dancing in a park" loading="lazy"><figcaption><b>Premium hero.</b> Stock footage of someone dancing in a park. It looks like a free clip, which works against a premium message (F1).</figcaption></figure>
+    <figure class="shot"><img src="img/home-01-gate.jpg" alt="Loader with an equaliser and two buttons, Enter with sound or Enter in silence" loading="lazy"><figcaption><b>The sound gate.</b> A yes/no question after a 000–100 counter. The first thing a visitor does could be musical instead (A1).</figcaption></figure>
+    <figure class="shot"><div class="phones"><img src="img/mobile-02.jpg" alt="Phone hero with body copy set over moving covers" loading="lazy"><img src="img/mobile-07.jpg" alt="Phone view with covers over the mood description" loading="lazy"></div><figcaption><b>Phone.</b> Body copy sits over moving covers in the hero and in A day in sound (C1, M1).</figcaption></figure>
+  </div>
+</section>
+
+<section class="band" id="idea">
+  <h2>The new story: no two people hear the same music</h2>
+  <div class="cols2">
+    <div>
+      <p class="lede">The catalogue is the same for everyone. The app isn't. A streaming app's whole promise is that the same catalogue becomes a different thing in each person's hands. The site can make that promise and then prove it while you scroll.</p>
+      <p>Each visitor starts in silence. Every side adds a layer to the music and records what the visitor does: which hour they stay on longest, which cover they play, how hard they scratch. At the end the site presses all of that into one record (a sleeve, a title and a 30-second loop) that is different for every visitor and can be shared as a link.</p>
+    </div>
+    <div>
+      <p><b>Why this works for Awwwards:</b> the finale is a result, not another section. People share results. The jury sees the generative engine do something only it can do, and every scene in front of it has a reason to be there.</p>
+      <p><b>Why this works for the brand:</b> it is the personalisation story, told without saying "personalised". The year-in-review idea is already loved; this is the same feeling in 90 seconds.</p>
+    </div>
+  </div>
+  <div class="arc" id="arc"></div>
+  <div class="stems" id="stems" aria-label="Which music layers play in each part"></div>
+  <p class="small mute" style="margin-top:12px">The music builds the way the story does. Features that used to have their own section become short moments inside the sides: library and search in Side A, smart shuffle in Side B, devices and Blend in Side C, the year in review in Side D.</p>
+</section>
+
+<section class="band" id="mockups">
+  <h2>Six scenes, mocked up</h2>
+  <p class="mute" style="margin-bottom:32px">These are composition mockups: layout, hierarchy and what moves. Final art direction comes in weeks 2–4. Every cover and artist is invented, as on the site today.</p>
+
+  <div class="mrow">
+    <div class="mock" id="m1"></div>
+    <div><h3>Prologue: silence, then the needle</h3><p>The loader is a record spinning up to 33⅓ rpm instead of a counter. When it reaches speed, the arm hovers and the visitor holds to lower it. That hold is the browser's permission to play audio, so the first sound starts exactly when the needle lands.</p><ul><li>Letting go early enters in silence. No second question.</li><li>The crackle of the run-in groove plays before the first beat.</li><li>Returning visitors see the arm already down.</li></ul></div>
+  </div>
+
+  <div class="mrow">
+    <div class="mock" id="m2"></div>
+    <div><h3>Side A: everything</h3><p>The cloud of covers says how big the catalogue is, then gets pulled into one record. Scratching stays here. Search becomes a beat in this side: type three letters and the cloud reorders around the result.</p><ul><li>Music layer: kick and crackle only.</li><li>Copy gets a safe zone. Covers stream around it, never across it.</li></ul></div>
+  </div>
+
+  <div class="mrow">
+    <div class="mock" id="m3"></div>
+    <div><h3>Side B: your day</h3><p>A day in sound, kept and made more personal. Each hour gets one commissioned film shot of one person listening. The site records which hour the visitor stays on; that hour becomes the colour of their record.</p><ul><li>Music layer: bass and chords join, and each hour has its own groove.</li><li>A thin line under each hour fills while you stay there. It's the only hint that the site is paying attention.</li></ul></div>
+  </div>
+
+  <div class="mrow">
+    <div class="mock" id="m4"></div>
+    <div><h3>Side C: your people</h3><p>Listen together and Blend in one scene. Your covers come in from the left and a friend's from the right, then deal into one shared stack. The music turns into call and response: a second voice answers the melody.</p><ul><li>Devices are a single beat: the shared stack lands on a phone, then a car screen.</li><li>The friend is invented and labelled as part of the demo.</li></ul></div>
+  </div>
+
+  <div class="mrow">
+    <div class="mock" id="m5"></div>
+    <div><h3>Side D: your record</h3><p>The finale. The sleeve is drawn from the visitor's own choices, the record slides out, and the tracklist lists the moments they actually lingered on, with real times. The full mix plays.</p><ul><li>"Copy link" stores the seed in the URL, so a friend opens the site straight onto the same record.</li><li>A 1200 × 630 sleeve image is made in the browser for link previews.</li><li>Then the run-out: the needle lifts, the record keeps spinning, and the plans and footer sit under it.</li></ul></div>
+  </div>
+
+  <div class="mrow">
+    <div class="phones3" id="m6"></div>
+    <div><h3>On a phone</h3><p>Phones get their own compositions instead of a squeezed desktop: copy in the top third, covers in the middle, controls within thumb reach. No body copy is ever set over moving covers.</p><ul><li>16 covers instead of 18, and the same story.</li><li>Haptic tick on each hour in Side B where supported.</li></ul></div>
+  </div>
+</section>
+
+<section class="band" id="details">
+  <h2>The detail pass, moment by moment</h2>
+  <p class="mute">This is where most of the "expensive" feeling comes from. Every row is a separate task in the plan.</p>
+  <div class="tbl"><table>
+    <thead><tr><th>Moment</th><th>Today</th><th>Rebuilt</th></tr></thead>
+    <tbody id="dtable"></tbody>
+  </table></div>
+</section>
+
+<section class="band" id="plan">
+  <h2>Twelve weeks, five workstreams</h2>
+  <div class="ghead"><span></span><div class="gweeks" id="weeks"></div></div>
+  <div class="gantt" id="gantt"></div>
+  <p class="small mute" style="margin-top:10px">Green bars are the points where the client reviews and signs off. The story is locked at the end of week 2, so the shoot and the music can start in parallel with design.</p>
+
+  <div class="cols2" style="margin-top:40px">
+    <div>
+      <h3>Where the $200k goes</h3>
+      <div class="budget" id="budget"></div>
+    </div>
+    <div>
+      <h3>What it buys that the current site lacks</h3>
+      <p>The two biggest new lines are the film shoot and the sound work. Those are what separate a very good developer's site from a studio's: footage nobody else has, and music written for this site instead of presets.</p>
+      <p>Engineering is the largest line, but most of it goes to the new parts: the record press, the layered music, the copy safe zones, the phone layouts and the loading budget. The engine underneath is already built.</p>
+      <p class="small mute">This split is a proposal. Moving money from the shoot to engineering (keeping licensed stock, but properly graded) saves about $30k and costs the most memorable footage.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="decide">
+  <div class="ask">
+    <h2>Four decisions before week 1</h2>
+    <ol>
+      <li><b>Is this a pitch to the brand or a portfolio piece?</b> The site uses a real company's name, colour and current prices. That's fine for a private pitch. Before a public launch or an Awwwards submission, it needs written approval from the brand, or it needs to drop the name and keep the disclaimer.</li>
+      <li><b>Approve the story.</b> "No two people hear the same music", told in four sides and ending in a pressed record. Everything else follows from this.</li>
+      <li><b>Shoot or stock.</b> One shoot day for seven short scenes, or graded stock. This is the biggest swing in the budget.</li>
+      <li><b>Market.</b> Prices are in rupees from the India plans page today. Pick one market for launch and say so on the page.</li>
+    </ol>
+    <p class="small mute" style="margin-top:14px;margin-bottom:0">Housekeeping before any work: the project folder is not under version control. Put it in git first.</p>
+  </div>
+</section>
+<footer>Audit of the concept site build, 10 December 2026. Measurements come from a local dev build. Load times were taken without a GPU and need checking again on real phones and laptops in week 1.</footer>
+</div>
+
+<script>
+{
+const $ = (s) => document.getElementById(s)
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]))
+
+/* scroll map */
+const NOW = [['Intro', 2.3, 'moment'], ['Needle drop', 2.3, 'moment'], ['Interlude', 2.6, 'moment'], ['Made for you', 2.2, 'feature'], ['A day in sound', 6.4, 'moment'], ['Smart shuffle', 2.5, 'feature'], ['Your library', 4.3, 'feature'], ['Close-up', 2.2, 'feature'], ['Listen together', 2.4, 'feature'], ['Every speaker', 2.2, 'feature'], ['Your year', 2.3, 'feature'], ['Ticker', 0.39, 'feature'], ['Plans', 1.3, 'plans'], ['Outro', 1.7, 'moment'], ['Footer', 0.91, 'plans']]
+const NEXT = [['Prologue', 1], ['Side A · Everything', 4], ['Side B · Your day', 6], ['Side C · Your people', 4], ['Side D · Your record', 4], ['Run-out', 2]]
+const strip = (el, rows, total, cls) => { el.innerHTML = rows.map(([n, v, c]) => `<div class="seg ${cls || c}" style="flex:0 0 calc(${(v / total) * 100}% - 2px)" title="${esc(n)}: ${v} screens"><span>${esc(n)}</span></div>`).join('') }
+strip($('now'), NOW, 36)
+strip($('next'), NEXT, 36, 'new')
+
+/* findings */
+const F = [
+  ['Story'],
+  ['S1', 'Twelve "tracks", but each one sells a separate feature. None builds on the one before, and there\'s no ending to work toward.', 'Listen.tsx: 15 sections, 9 of them feature explainers', 'One idea, four sides, a finale the visitor makes', 'h'],
+  ['S2', 'The same headline device (a word in brackets and serif italic) in 20 headlines, on the same label–headline–lead template.', '20 uses of the bracket component across the three pages', 'A distinct type treatment for each side; brackets only in the logo line', 'h'],
+  ['S3', 'The album idea is only on the surface. The "0:00 / 42:18" display is invented, and Side A never turns into Side B.', 'Fixed track display; only Side A is ever used', 'Side changes become real events: the record flips and the music changes key', 'm'],
+  ['S4', 'The outro repeats the hero ("Press play on…") and the footer ends on a word. There\'s no payoff.', 'Outro and footer', 'The pressed record is the payoff; the run-out groove follows it', 'h'],
+  ['Pacing'],
+  ['P1', 'The home page is 36 screens tall. A day in sound alone is 6.4 and Your library 4.3. Most visitors leave before Track 08.', 'Measured section heights', '21 screens; each side has its own length', 'h'],
+  ['P2', 'Twelve pinned sections in a row. The rhythm never changes, so the scroll starts to feel like a treadmill.', 'Every section uses the sticky pin', 'Mix pinned scenes with free-scrolling stretches and one horizontal run', 'm'],
+  ['Craft'],
+  ['C1', 'Covers fly across headlines and body copy during transitions, on desktop and phone.', 'Screenshots: Track 06 entrance, phone hero', 'A text safe zone in the stage: cards route around it', 'h'],
+  ['C2', 'The track display and player bar sit on top of section content as it enters and leaves.', 'Screenshots: Track 04, Track 11', 'Player docks into the display; content reserves its height', 'm'],
+  ['C3', 'A white disc appears in the WebGL layer in nearly every frame, on desktop and phone.', 'All headless frames', 'Confirm on a real GPU, then remove', 'm'],
+  ['C4', 'In Smart shuffle the fan of covers sits on its only sentence.', 'Screenshot: Track 05', 'Sentence above the fan, or set as a ribbon through it', 'm'],
+  ['C5', 'Three different 3D "window" mock-ups (library app, phone, year frame) look similar and use the same dark panel style.', 'Tracks 06, 09, 10', 'One device mock-up, used once, made with real care', 'l'],
+  ['Footage'],
+  ['F1', '13 stock clips from two free libraries. The park dancer and the club crowd look like stock.', 'MEDIA.md; Premium hero screenshot', 'A one-day shoot: seven scenes, one person each, one grade', 'h'],
+  ['F2', 'The clips decorate the page but don\'t say anything. They aren\'t tied to the story.', 'Footage layer', 'Each clip is one hour of one person\'s day (Side B)', 'm'],
+  ['Sound'],
+  ['A1', 'The first interaction is a yes/no question after a counter.', 'Loader', 'Hold to drop the needle; letting go early means silence', 'h'],
+  ['A2', 'Presets switch per section, but the music doesn\'t develop across the page.', 'audio.ts presets and moods', 'Stems added side by side; the full mix only at the finale', 'm'],
+  ['A3', 'The music is generated from presets. It\'s clever, but it sounds like a synth demo next to a real track.', 'audio.ts voices', 'Composer writes stem sets and samples for the engine to arrange', 'm'],
+  ['Performance'],
+  ['X1', '22 s until the sound gate without a GPU (7.5 s at phone size). All 24 covers are drawn before anything shows.', 'Headless timing', 'First frame within 2.5 s; draw covers progressively', 'h'],
+  ['X2', 'One 1.03 MB script holds everything. The size warning was raised instead of splitting the code.', 'dist/assets, vite.config.ts', 'Split by route; load three.js while the needle hovers', 'm'],
+  ['X3', '37 MB of video, including three 1080p clips (38 MB before compression).', 'public/video', '720p H.264 and AV1, under 2 MB per clip, loaded one side ahead', 'm'],
+  ['Access and reach'],
+  ['M1', 'Phones get the desktop composition scaled down, so copy sits over moving covers.', 'Phone screenshots', 'Separate phone compositions for every scene', 'm'],
+  ['Y1', '10–11 px monospace labels over moving video and WebGL. Some fall below AA contrast.', 'Track display, labels', '13 px minimum, a solid surface behind small text', 'm'],
+  ['Y2', 'Keyboard and screen-reader paths through the pinned sections are untested; the custom cursor hides the system cursor.', 'Shell.tsx', 'Focus order per side, skip link, visible focus ring', 'l'],
+  ['Brand'],
+  ['L1', 'Real company name, colour and current prices, with good disclaimers. A public submission can be taken down without approval.', 'index.html, Premium.tsx', 'Decision 1 below', 'm'],
+]
+const W = { h: ['h', 'Serious'], m: ['m', 'Medium'], l: ['l', 'Minor'] }
+$('ftable').innerHTML = F.map((r) => r.length === 1 ? `<tr class="grp"><td colspan="5">${esc(r[0])}</td></tr>` : `<tr><td>${r[0]}</td><td>${esc(r[1])}</td><td class="mute small">${esc(r[2])}</td><td>${esc(r[3])}</td><td><span class="sev ${W[r[4]][0]}">${W[r[4]][1]}</span></td></tr>`).join('')
+
+/* arc and stems */
+const ARC = [['Prologue', 'Silence. Hold to drop the needle.', 'Visitor starts the music', '#777'], ['Side A · Everything', 'The whole catalogue, pulled into one record. Scratch it.', 'Records: scratch energy', '#1ed760'], ['Side B · Your day', 'Seven hours, seven people, seven grooves.', 'Records: the hour you stayed on', '#ff8a3d'], ['Side C · Your people', 'Your taste and a friend\'s, dealt into one stack.', 'Records: the cover you played', '#b49cff'], ['Side D · Your record', 'Pressed from everything above. Play it, share it.', 'Gives back: your record', '#ffd24d'], ['Run-out', 'The needle lifts. Plans, artists, footer.', 'Gives back: the next step', '#777']]
+$('arc').innerHTML = ARC.map(([t, s, e, c]) => `<div style="--c:${c}"><b>${esc(t)}</b><span>${esc(s)}</span><em>${esc(e)}</em></div>`).join('')
+const STEMS = [['Crackle', [1, 1, 1, 1, 1, 1]], ['Kick and hats', [0, 1, 1, 1, 1, 0]], ['Bass and chords', [0, 0, 1, 1, 1, 0]], ['Second voice', [0, 0, 0, 1, 1, 0]], ['Your melody', [0, 0, 0, 0, 1, 1]]]
+$('stems').innerHTML = STEMS.map(([n, on]) => `<span>${esc(n)}</span>` + on.map((v) => `<i class="${v ? 'on' : ''}"></i>`).join('')).join('')
+
+/* detail pass */
+const D = [
+  ['Loader', 'Counter 000 → 100 over an equaliser', 'A record spins up to 33⅓ rpm; its speed is the progress bar'],
+  ['Sound permission', 'Two buttons: with sound, in silence', 'Hold to lower the needle; letting go early means silence'],
+  ['First frame', 'Headline and covers arrive together', 'Run-in crackle, then the covers arrive on the first downbeat'],
+  ['Scroll', 'Smooth scroll, the same feel everywhere', 'Each side has its own feel: weighted in A, light in B, snapped to bars in D'],
+  ['Transitions', 'Covers stream; copy blurs out', 'Changes land on the beat; copy has a reserved zone covers can\'t enter'],
+  ['Headlines', 'One template with a bracketed italic word', 'One type treatment per side; every line is set and balanced by hand'],
+  ['Cursor', 'Dot, plus a green label over covers', 'A stylus: a dot that becomes a needle on the record and a fine label on covers'],
+  ['Navigation', 'Bar that hides on scroll', 'Side marker with a groove-shaped progress ring; the menu is a sleeve sliding out'],
+  ['Player', 'Fixed bar, sometimes on top of content', 'Docked in the side marker; opens on hover; hidden during full-screen film'],
+  ['Footage', 'Free stock clips, desaturated', 'Commissioned scenes graded as one film; loaded one side ahead'],
+  ['Page change', 'Content blurs; covers morph', 'The record flips to its other side; the music slows down, then speeds back up'],
+  ['Ending', '"listen." wordmark', 'Your pressed record, a share link, then the needle lifts'],
+  ['Reduced motion', 'Slower animation', 'One still sleeve per side; the music still builds; the finale still works'],
+  ['Phones', 'Scaled desktop', 'Portrait compositions, thumb-reach controls, 16 covers, haptics where supported'],
+  ['Link preview', 'Static og.jpg with a relative path', 'Shared records preview their own sleeve; absolute image URLs'],
+]
+$('dtable').innerHTML = D.map(([a, b, c]) => `<tr><td>${esc(a)}</td><td class="mute">${esc(b)}</td><td>${esc(c)}</td></tr>`).join('')
+
+/* gantt and budget */
+$('weeks').innerHTML = Array.from({ length: 12 }, (_, i) => `<span>${i + 1}</span>`).join('')
+const G = [['Story, script, scroll map', 1, 2], ['Story sign-off', 2, 2, 1], ['Design frames and motion tests', 2, 5], ['Design sign-off', 5, 5, 1], ['Film: prep, shoot, edit, grade', 3, 7], ['Music: stems and samples', 3, 8], ['Engine: safe zones, stems, loading', 3, 6], ['Build: prologue and sides A–D', 5, 10], ['Record press and sharing', 7, 10], ['Premium and For Artists', 8, 10], ['Build sign-off', 10, 10, 1], ['Detail pass, devices, access', 10, 12], ['Launch and Awwwards entry', 12, 12, 1]]
+$('gantt').innerHTML = G.map(([n, a, b, g]) => `<div class="grow"><span>${esc(n)}</span><div class="gtrack"><i class="${g ? 'g' : ''}" style="left:${((a - 1) / 12) * 100}%;width:${((b - a + 1) / 12) * 100}%"></i></div></div>`).join('')
+const B = [['Engineering: WebGL and front end', 52], ['Film shoot and grade', 40], ['Design and motion', 38], ['Creative direction and copy', 22], ['Sound and music', 18], ['Production and contingency', 16], ['Performance, access, device QA', 14]]
+$('budget').innerHTML = B.map(([n, v]) => `<div class="brow"><span>${esc(n)}</span><div class="bbar"><i style="width:${(v / 52) * 100}%"></i></div><span class="v">$${v}k</span></div>`).join('') + `<div class="brow" style="border-top:1.5px solid var(--ink);padding-top:8px"><b>Total</b><span></span><span class="v">$${B.reduce((s, [, v]) => s + v, 0)}k</span></div>`
+
+/* mockups: shared cover art */
+let seed = 7
+const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647
+const PAL = [['#ff6b4a', '#3a0f2e'], ['#1ed760', '#0a2a1a'], ['#b49cff', '#1b1446'], ['#ffd24d', '#5a2a00'], ['#4fc1ff', '#06223a'], ['#ff9ec7', '#3a0d22'], ['#e8e3d6', '#6c665a'], ['#ff8a3d', '#2a1206'], ['#7cf0c8', '#0d3b2e'], ['#3d2bff', '#0b0830']]
+const art = (i) => { const [a, b] = PAL[i % PAL.length]; const k = i % 3; return k === 0 ? `radial-gradient(circle at 50% 62%,${a} 0 18%,transparent 19%),linear-gradient(160deg,${b},#000)` : k === 1 ? `linear-gradient(180deg,${a},${b})` : `radial-gradient(circle at 30% 30%,${a},${b} 70%)` }
+const cover = (x, y, s, i, r = 0, extra = '') => `<div class="cv" style="left:${x}%;top:${y}%;width:${s}%;aspect-ratio:1;background:${art(i)};transform:rotate(${r}deg);${extra}"></div>`
+const grooves = (cx, cy, r, n) => Array.from({ length: n }, (_, i) => `<circle cx="${cx}" cy="${cy}" r="${r * (0.36 + (i / n) * 0.64)}" fill="none" stroke="#fff" stroke-opacity="${0.035 + (i % 3) * 0.02}" stroke-width="1.2"/>`).join('')
+const record = (cx, cy, r, label = '#1ed760') => `<g class="spin"><circle cx="${cx}" cy="${cy}" r="${r}" fill="#0c0c0c"/>${grooves(cx, cy, r, 26)}<circle cx="${cx}" cy="${cy}" r="${r * 0.3}" fill="${label}"/><circle cx="${cx}" cy="${cy}" r="${r * 0.03}" fill="#000"/><path d="M${cx - r * 0.9} ${cy - r * 0.2} A${r * 0.92} ${r * 0.92} 0 0 1 ${cx - r * 0.2} ${cy - r * 0.9}" stroke="#fff" stroke-opacity=".14" stroke-width="${r * 0.08}" fill="none" stroke-linecap="round"/></g>`
+
+/* M1 prologue */
+$('m1').innerHTML = `<svg class="full" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+<defs><radialGradient id="glow" cx="72%" cy="78%" r="55%"><stop offset="0" stop-color="#1ed760" stop-opacity=".16"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient></defs>
+<rect width="1600" height="1000" fill="url(#glow)"/>${record(1150, 820, 560)}
+<g><circle cx="1470" cy="170" r="54" fill="#1b1b1b" stroke="#333" stroke-width="3"/><circle cx="1470" cy="170" r="18" fill="#444"/>
+<path d="M1470 170 L1300 470 L1135 560" stroke="#d9d9d4" stroke-width="16" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="1080" y="535" width="80" height="44" rx="6" fill="#bdbdb6" transform="rotate(-24 1120 557)"/></g>
+<circle cx="230" cy="742" r="46" fill="none" stroke="#ffffff22" stroke-width="6"/><circle cx="230" cy="742" r="46" fill="none" stroke="#1ed760" stroke-width="6" stroke-dasharray="289" stroke-dashoffset="110" transform="rotate(-90 230 742)" stroke-linecap="round"/></svg>
+<div class="mk" style="left:5%;top:6%;opacity:.9;font-weight:700">Side You</div><div class="mk" style="right:5%;top:6%">33⅓ rpm · ready</div>
+<div class="mt" style="left:5%;top:22%;font-size:max(20px,7cqw)">Everyone hears<br>it differently.</div>
+<div class="mk" style="left:5%;top:50%;font-size:max(9px,2.1cqw);opacity:.8;max-width:40%">Hold anywhere to drop the needle. Best with headphones.</div>
+<div class="mk" style="left:21%;top:72%;font-size:max(8px,1.81cqw);opacity:.85">Hold</div>
+<div class="mk" style="left:5%;bottom:6%">Let go early to enter in silence</div>`
+
+/* M2 side A */
+seed = 11
+let c2 = ''
+for (let i = 0; i < 46; i++) { const a = rnd() * Math.PI * 2, d = 18 + rnd() * 34; const x = 62 + Math.cos(a) * d * 0.95, y = 50 + Math.sin(a) * d * 0.9; const s = 2.6 + (d / 52) * 5; c2 += cover(x - s / 2, y - s / 2, s, i, (rnd() - 0.5) * 40, `opacity:${(0.45 + (d / 52) * 0.55).toFixed(2)}`) }
+$('m2').innerHTML = `<svg class="full" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${record(990, 500, 150)}</svg>${c2}
+<div style="position:absolute;left:0;top:0;bottom:0;width:40%;background:linear-gradient(90deg,#070707 70%,transparent)"></div>
+<div class="mk" style="left:5%;top:6%;opacity:.9;font-weight:700">Side A · Everything</div>
+<div class="mt" style="left:5%;top:30%;font-size:max(18px,6.19cqw)">Every song you'll<br>ever love is<br><span class="serif" style="font-weight:400;color:#1ed760">already in here.</span></div>
+<div class="chip line" style="left:5%;top:70%">Grab the record to scratch</div>
+<div class="mk" style="left:5%;bottom:6%">Covers route around this column, never through it</div>`
+
+/* M3 side B */
+seed = 5
+const H = ['Commute', 'Focus', 'Workout', 'Unwind', 'Party', 'Late drive', 'Sleep']
+$('m3').innerHTML = `<div style="position:absolute;inset:0;background:radial-gradient(ellipse at 70% 40%,#ff8a3d55,transparent 60%),linear-gradient(180deg,#2a1406,#070707 80%)"></div>
+<svg class="full" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path d="M1060 1000 C1060 760 1120 640 1210 600 C1300 560 1330 470 1290 400 C1250 330 1150 340 1130 420 C1110 500 1150 560 1210 600 C1080 640 1000 760 980 1000Z" fill="#000" opacity=".55"/><text x="1440" y="140" fill="#fff" fill-opacity=".5" font-size="22" text-anchor="end" font-family="Figtree">Film: one person, one hour</text></svg>
+${[0, 1, 2, 3, 4].map((k) => cover(58 + k * 7.2, 34 + Math.abs(k - 2) * 4, 10, k + 3, (k - 2) * 9)).join('')}
+<div class="mk" style="left:5%;top:6%;opacity:.9;font-weight:700">Side B · Your day</div>
+<div class="mt" style="left:5%;top:18%;font-size:max(34px,14.62cqw);font-weight:700;letter-spacing:-.04em">07:40</div>
+<div class="mk" style="left:5%;top:44%;font-size:max(9px,2.15cqw);opacity:.85;max-width:36%">Headphones in, door closing. Something steady to carry you across town.</div>
+<div style="position:absolute;left:5%;right:5%;bottom:7%;display:flex;gap:2%">${H.map((h, i) => `<div style="flex:1;font-size:max(7px,1.72cqw);font-weight:${i === 0 ? 800 : 500};opacity:${i === 0 ? 1 : 0.55}">${h}<div style="height:3px;margin-top:6px;background:#ffffff26;border-radius:2px"><div style="height:100%;width:${i === 0 ? 64 : [0, 30, 0, 12, 0, 0, 0][i]}%;background:#1ed760;border-radius:2px"></div></div></div>`).join('')}</div>`
+
+/* M4 side C */
+$('m4').innerHTML = `<div style="position:absolute;inset:0;background:radial-gradient(ellipse at 50% 70%,#b49cff2e,transparent 60%)"></div>
+${[0, 1, 2, 3].map((k) => cover(6 + k * 3, 40 + k * 2, 14, k * 2, -14 + k * 3, 'outline:2px solid #1ed760')).join('')}
+${[0, 1, 2, 3].map((k) => cover(80 - k * 3, 40 + k * 2, 14, k * 2 + 1, 14 - k * 3, 'outline:2px solid #ff8a3d')).join('')}
+${[0, 1, 2, 3, 4, 5].map((k) => cover(41 + (k % 2 ? 1.2 : -1.2), 30 + k * 4, 18, k, (k % 2 ? 4 : -4), `outline:2px solid ${k % 2 ? '#ff8a3d' : '#1ed760'}`)).join('')}
+<div class="mk" style="left:5%;top:6%;opacity:.9;font-weight:700">Side C · Your people</div>
+<div class="mt" style="left:5%;top:13%;font-size:max(16px,5.16cqw)">You + Maya.</div>
+<div class="mk" style="left:5%;top:24%;font-size:max(9px,2.06cqw);opacity:.8">One playlist nobody else has.</div>
+<div class="chip" style="left:6%;bottom:8%">You</div><div class="chip" style="right:6%;bottom:8%;background:#ff8a3d">Maya · demo friend</div>
+<div class="mk" style="left:50%;bottom:6%;transform:translateX(-50%)">Blend · updates every day</div>`
+
+/* M5 side D */
+const TL = [['A1', 'Needle drop', 'you scratched for 0:12'], ['A2', 'Commute, 07:40', 'your longest hour · 0:41'], ['B1', 'Afterglow', 'the cover you played'], ['B2', 'You + Maya', 'blend · 0:18']]
+$('m5').innerHTML = `<div style="position:absolute;inset:0;background:radial-gradient(ellipse at 30% 50%,#ff8a3d30,transparent 55%)"></div>
+<svg class="full" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${record(760, 470, 300, '#ff8a3d')}
+<rect x="110" y="170" width="600" height="600" rx="6" fill="#1a0c04"/>
+${[0, 1, 2, 3, 4, 5, 6].map((k) => `<circle cx="410" cy="470" r="${270 - k * 36}" fill="none" stroke="${['#ff8a3d', '#ffd24d', '#1ed760', '#b49cff', '#ff8a3d', '#ffd24d', '#fff'][k]}" stroke-width="${10 + (k % 3) * 8}" stroke-opacity=".85"/>`).join('')}
+<text x="140" y="740" fill="#fff" font-size="30" font-weight="800" font-family="Figtree">Late Bloom, 07:40</text><text x="680" y="210" fill="#fff" fill-opacity=".7" font-size="20" text-anchor="end" font-family="Figtree">Pressed 10 Dec 2026</text></svg>
+<div class="mk" style="left:5%;top:5%;opacity:.9;font-weight:700">Side D · Your record</div>
+<div class="mt" style="left:66%;top:11%;right:4%;font-size:max(12px,3.44cqw)">This is what you sounded like today.</div>
+<div style="position:absolute;left:66%;right:4%;top:36%;font-size:max(6.5px,1.58cqw);line-height:1.35">${TL.map(([n, t, d]) => `<div style="display:flex;gap:8%;padding:.45em 0;border-top:1px solid #ffffff22"><b style="opacity:.6">${n}</b><span><b>${t}</b><br><span style="opacity:.6">${d}</span></span></div>`).join('')}</div>
+<div class="chip" style="left:66%;bottom:5%">Play it back</div><div class="chip line" style="left:81%;bottom:5%">Copy link</div>`
+
+/* M6 phones */
+const phone = (inner) => `<div class="phone">${inner}</div>`
+$('m6').innerHTML = [
+  phone(`<svg class="full" style="position:absolute;inset:0;width:100%;height:100%" viewBox="0 0 450 950" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${record(225, 760, 230)}<path d="M400 420 L330 560 L262 600" stroke="#d9d9d4" stroke-width="9" fill="none" stroke-linecap="round"/></svg><div class="mt" style="left:9%;top:14%;font-size:clamp(11px,2.6vw,20px)">Everyone hears<br>it differently.</div><div class="mk" style="left:9%;top:34%;font-size:clamp(7px,1.4vw,11px)">Hold to drop the needle</div>`),
+  phone(`<div style="position:absolute;inset:0;background:linear-gradient(180deg,#2a1406,#070707 70%)"></div><div class="mt" style="left:9%;top:10%;font-size:clamp(18px,4.4vw,34px);font-weight:700">07:40</div><div class="mk" style="left:9%;top:24%;right:9%;font-size:clamp(6px,1.3vw,10px);opacity:.85">Something steady to carry you across town.</div>${[0, 1, 2].map((k) => cover(14 + k * 22, 44 + Math.abs(k - 1) * 3, 28, k + 3, (k - 1) * 10)).join('')}<div class="mk" style="left:9%;bottom:7%;font-size:clamp(6px,1.2vw,9px);opacity:.8">Commute · Focus · Workout →</div>`),
+  phone(`<svg class="full" style="position:absolute;inset:0;width:100%;height:100%" viewBox="0 0 450 950" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect x="45" y="300" width="360" height="360" rx="4" fill="#1a0c04"/>${[0, 1, 2, 3, 4].map((k) => `<circle cx="225" cy="480" r="${160 - k * 28}" fill="none" stroke="${['#ff8a3d', '#ffd24d', '#1ed760', '#b49cff', '#fff'][k]}" stroke-width="12" stroke-opacity=".85"/>`).join('')}</svg><div class="mt" style="left:9%;top:10%;right:9%;font-size:clamp(9px,2.1vw,16px)">This is what you sounded like today.</div><div class="chip" style="left:9%;bottom:12%">Play it back</div><div class="chip line" style="right:9%;bottom:12%">Copy link</div>`),
+].join('')
+}
+</script>
+</body>
+</html>

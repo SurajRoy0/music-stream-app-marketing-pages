@@ -1,0 +1,43 @@
+# Dependencies
+node_modules/
+
+# Build output (rebuilt by `pnpm build`)
+dist/
+dist-ssr/
+*.local
+
+# Vite / TypeScript caches
+.vite/
+*.tsbuildinfo
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+pnpm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Hosting CLIs
+.vercel/
+.netlify/
+
+# Claude Code: keep shared config (.claude/launch.json), ignore personal settings
+.claude/settings.local.json
+
+# Editors and OS
+.vscode/*
+!.vscode/extensions.json
+.idea/
+*.swp
+.DS_Store
+Thumbs.db
+
+# Raw or unlicensed footage: keep out of the repo (see MEDIA.md)
+public/video/HERO_16x9.mp4
+*.mov
